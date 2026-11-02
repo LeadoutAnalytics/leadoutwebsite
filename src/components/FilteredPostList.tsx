@@ -82,17 +82,43 @@ export default function FilteredPostList({ initialPosts }: FilteredPostListProps
                 className="group relative transition-opacity hover:opacity-95"
               >
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
-                  {/* Meta column: Index, Date, Author, Category */}
-                  <div className="md:col-span-3 text-xs font-sans space-y-2 text-neutral-400">
+                  {/* Meta column: Index, Date, Author, Tags */}
+                  <div className="md:col-span-3 text-xs font-sans space-y-3 text-neutral-400">
                     <div className="text-black font-extrabold tracking-tight">
                       [{String(idx + 1).padStart(2, "0")}]
                     </div>
-                    <div className="text-neutral-800 uppercase font-bold tracking-wider">
+                    <div className="text-neutral-900 uppercase font-bold tracking-wider">
                       {post.author}
                     </div>
                     <div className="font-medium text-neutral-500">{post.date}</div>
-                    <div className="inline-block uppercase tracking-wider font-semibold text-neutral-600 bg-neutral-100 px-2 py-0.5 text-[10px]">
-                      {post.category}
+
+                    {/* Solid Color Sharp-Cornered Tag System */}
+                    <div className="flex flex-wrap gap-1.5 pt-1">
+                      {(post.tags && post.tags.length > 0 ? post.tags : [post.category || "DATA"]).map(
+                        (tag) => {
+                          const normalized = tag.toUpperCase().trim();
+                          // Swiss solid color pairings derived directly from brand palette
+                          let bgClass = "bg-black text-white";
+                          if (normalized.includes("TRANSIT")) {
+                            bgClass = "bg-blue-600 text-white";
+                          } else if (normalized.includes("EDMONTON")) {
+                            bgClass = "bg-amber-500 text-black";
+                          } else if (normalized.includes("SPATIAL") || normalized.includes("MAP")) {
+                            bgClass = "bg-red-600 text-white";
+                          } else if (normalized.includes("STAT")) {
+                            bgClass = "bg-emerald-600 text-white";
+                          }
+
+                          return (
+                            <span
+                              key={tag}
+                              className={`rounded-none px-2 py-0.5 text-[10px] font-mono font-bold tracking-widest uppercase inline-block ${bgClass}`}
+                            >
+                              {tag}
+                            </span>
+                          );
+                        }
+                      )}
                     </div>
                   </div>
 

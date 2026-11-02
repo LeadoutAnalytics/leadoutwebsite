@@ -25,6 +25,16 @@ export function getAllPosts(): PostMeta[] {
       const words = content.trim().split(/\s+/).length;
       const readingTime = `${Math.max(1, Math.ceil(words / 200))} min read`;
 
+      // Extract tags or fallback to category
+      let tags: string[] = [];
+      if (Array.isArray(data.tags)) {
+        tags = data.tags;
+      } else if (typeof data.tags === "string") {
+        tags = data.tags.split(",").map((t: string) => t.trim());
+      } else if (data.category) {
+        tags = [data.category];
+      }
+
       return {
         slug,
         title: data.title || slug,
@@ -32,6 +42,7 @@ export function getAllPosts(): PostMeta[] {
         author: data.author || "Leadout",
         summary: data.summary || "",
         category: data.category || "Data",
+        tags,
         featured: Boolean(data.featured),
         readingTime,
         projectUrl: data.projectUrl || undefined,

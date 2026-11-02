@@ -5,6 +5,7 @@ export interface PostMeta {
   author: "Marcus" | "Matt" | string;
   summary: string;
   category?: string;
+  tags?: string[];
   readingTime?: string;
   featured?: boolean;
   projectUrl?: string;
