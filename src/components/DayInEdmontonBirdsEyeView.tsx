@@ -140,7 +140,7 @@ export default function DayInEdmontonBirdsEyeView() {
       ref={containerRef}
       onMouseEnter={() => setShowControls(true)}
       onMouseLeave={() => setShowControls(false)}
-      className="relative w-full rounded-none bg-slate-950 border border-slate-800 text-slate-100 shadow-[4px_4px_0px_0px_#000] overflow-hidden group select-none font-sans"
+      className="relative w-full rounded-none bg-slate-950 border border-slate-800 text-slate-100 overflow-hidden group select-none font-sans"
     >
       {/* Top Telemetry Header HUD */}
       <div className="flex flex-wrap items-center justify-between px-6 py-4 bg-slate-900/90 border-b border-slate-800 backdrop-blur-sm gap-4">

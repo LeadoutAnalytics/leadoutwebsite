@@ -1,7 +1,7 @@
 import Header from "@/components/Header";
 import DayInEdmontonBirdsEyeView from "@/components/DayInEdmontonBirdsEyeView";
 import Link from "next/link";
-import { ArrowLeft, Clock, MapPin, Activity, Terminal } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
 export const metadata = {
   title: "A Day in Edmonton Transit | Bird's-Eye Telemetry | Leadout Analytics",
@@ -41,55 +41,16 @@ export default function DayInEdmontonPage() {
           <DayInEdmontonBirdsEyeView />
         </div>
 
-        {/* Technical Data Specification Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 pt-12 border-t border-neutral-100">
-          <div className="p-6 bg-neutral-50 border border-neutral-100">
-            <div className="flex items-center space-x-2 text-neutral-400 text-xs font-mono uppercase mb-2">
-              <Clock className="w-3.5 h-3.5" />
-              <span>TIME HORIZON</span>
-            </div>
-            <div className="text-xl font-bold font-mono">21h 27m</div>
-            <p className="text-xs text-neutral-500 mt-1">3:30 AM Launch to 12:57 AM Final Run</p>
-          </div>
-
-          <div className="p-6 bg-neutral-50 border border-neutral-100">
-            <div className="flex items-center space-x-2 text-neutral-400 text-xs font-mono uppercase mb-2">
-              <MapPin className="w-3.5 h-3.5" />
-              <span>COORDINATE LOCK</span>
-            </div>
-            <div className="text-xl font-bold font-mono">53.5461° N</div>
-            <p className="text-xs text-neutral-500 mt-1">113.4938° W, Zoom 11.2 (Orthogonal)</p>
-          </div>
-
-          <div className="p-6 bg-neutral-50 border border-neutral-100">
-            <div className="flex items-center space-x-2 text-neutral-400 text-xs font-mono uppercase mb-2">
-              <Activity className="w-3.5 h-3.5" />
-              <span>FRAME RATE</span>
-            </div>
-            <div className="text-xl font-bold font-mono">60.0 FPS</div>
-            <p className="text-xs text-neutral-500 mt-1">Hardware Composite Canvas Capture</p>
-          </div>
-
-          <div className="p-6 bg-neutral-50 border border-neutral-100">
-            <div className="flex items-center space-x-2 text-neutral-400 text-xs font-mono uppercase mb-2">
-              <Terminal className="w-3.5 h-3.5" />
-              <span>TRANSIT MODES</span>
-            </div>
-            <div className="text-xl font-bold font-mono">LRT + BUS</div>
-            <p className="text-xs text-neutral-500 mt-1">Valley, Capital, Metro, and Feeder Lines</p>
-          </div>
-        </div>
-
         {/* Narrative / Methodology Section */}
-        <section className="pt-16 max-w-3xl space-y-6 text-neutral-700 leading-relaxed">
+        <section className="pt-12 max-w-3xl space-y-6 text-neutral-700 leading-relaxed">
           <h2 className="text-2xl font-black tracking-tight text-black">
-            System Methodology &amp; Spatial Pipeline
+            Methodology
           </h2>
           <p>
-            Edmonton operates an interconnected transit network covering standard bus routes, express connections, and three light rail transit lines. Capturing the entire 24-hour cycle demands high-cadence temporal interpolation, translating discrete timetable stops into smooth motion curves.
+            This visualization uses the Edmonton Transit Service GTFS feed, which is the external data feed used by Google Maps, Apple Maps, and the Transit app. It shows the scheduled location and timing of all ETS buses and trains.
           </p>
           <p>
-            The visualization renders standard bus transit alongside the Valley, Capital, and Metro light rail transit routes. As the timeline progresses past morning and evening commute peaks, vehicle density concentrates toward central transfer nodes before tapering down to late-night OWL service.
+            This particular day was set as a Wednesday to highlight the weekday travel peaks in the AM and PM.
           </p>
         </section>
       </main>
