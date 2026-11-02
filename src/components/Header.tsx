@@ -1,26 +1,34 @@
 import Link from "next/link";
+import Image from "next/image";
 
 export default function Header() {
   return (
     <header className="w-full bg-white text-black">
-      {/* Top micro-nav matching exact Swiss screenshot layout */}
+      {/* Top micro-nav matching exact Swiss layout */}
       <div className="max-w-7xl mx-auto px-6 pt-8 pb-4 flex items-center justify-between">
         <Link
           href="/"
-          className="text-xs font-black tracking-widest uppercase hover:opacity-70 transition-opacity"
+          className="flex items-center hover:opacity-80 transition-opacity"
         >
-          LEADOUT ANALYTICS
+          <Image
+            src="/logo.jpg"
+            alt="Leadout Analytics"
+            width={120}
+            height={50}
+            priority
+            className="h-10 w-auto object-contain"
+          />
         </Link>
 
-        <nav className="flex items-center space-x-10 text-xs font-semibold text-neutral-500 tracking-wider">
+        <nav className="flex items-center space-x-10 text-xs font-semibold text-neutral-500 tracking-widest uppercase">
           <Link href="/" className="text-black hover:text-black transition-colors">
-            Home
+            HOME
           </Link>
           <Link href="/project-index" className="hover:text-black transition-colors">
-            Project Index
+            PROJECT INDEX
           </Link>
           <Link href="/about" className="hover:text-black transition-colors">
-            About Us
+            ABOUT US
           </Link>
         </nav>
       </div>

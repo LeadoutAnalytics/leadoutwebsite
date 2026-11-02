@@ -14,10 +14,10 @@ export default function AboutPage() {
 
         <div className="space-y-6 text-xl leading-relaxed text-neutral-800 font-light">
           <p>
-            <strong className="font-bold text-black">Leadout Analytics</strong> is an independent data publication operated by endurance analytics practitioners, software engineers, and domain researchers.
+            <strong className="font-bold text-black">Leadout Analytics</strong> documents the independent work of two curious analysts who investigate numbers, computational workflows, and visual communication.
           </p>
           <p>
-            We explore telemetry pipelines, athletic stress curves, real-time pacing models, and the intersection between computer systems engineering and physiological performance.
+            We treat this site as a working archive for projects that capture our attention. Our focus spans raw data pipelines, operational processes, and experimental charts designed to clarify complex findings.
           </p>
         </div>
 
