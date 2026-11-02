@@ -4,9 +4,9 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
 export const metadata = {
-  title: "A Day in Edmonton Transit | Bird's-Eye Telemetry | Leadout Analytics",
+  title: "One Transit Day in Edmonton | Leadout Analytics",
   description:
-    "24-hour bird's-eye transit telemetry simulation across the City of Edmonton transit grid, tracking bus routes and LRT networks from 3:30 AM to 12:57 AM.",
+    "24-hour transit telemetry simulation across the City of Edmonton transit grid, tracking bus routes and LRT networks from 3:30 AM to 12:57 AM.",
 };
 
 export default function DayInEdmontonPage() {
@@ -29,7 +29,7 @@ export default function DayInEdmontonPage() {
         {/* Project Title & Context */}
         <div className="pt-6 pb-6 max-w-4xl">
           <h1 className="text-3xl md:text-5xl font-black tracking-tight leading-tight">
-            A Day in Edmonton: Bird&apos;s-Eye Transit Telemetry
+            One Transit Day in Edmonton
           </h1>
           <p className="mt-3 text-base md:text-lg text-neutral-600 leading-relaxed font-light">
             A continuous simulation tracking scheduled transit runs across Edmonton from 3:30 AM through 12:57 AM.
