@@ -35,7 +35,7 @@ export default function Header({ compact = false }: HeaderProps) {
         <div className="flex items-center gap-4 md:gap-6">
           <div className="relative shrink-0 flex items-center">
             <Image
-              src="/leadout-mark.png"
+              src="/leadout-mark-removebg-preview.png"
               alt="Leadout Mark"
               width={120}
               height={120}
