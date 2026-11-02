@@ -33,16 +33,6 @@ export default function Header({ compact = false }: HeaderProps) {
       {/* Hero Headline Section with bold Swiss proportions and integrated logo mark */}
       <div className={`max-w-7xl mx-auto px-6 ${compact ? "pt-4 pb-4" : "pt-16 pb-12"}`}>
         <div className="flex items-center gap-4 md:gap-6">
-          <div className="relative shrink-0 flex items-center">
-            <Image
-              src="/leadout-mark-removebg-preview.png"
-              alt="Leadout Mark"
-              width={120}
-              height={120}
-              priority
-              className={`${compact ? "h-10 md:h-12" : "h-16 md:h-24 lg:h-28"} w-auto object-contain`}
-            />
-          </div>
           <div>
             <h1
               className={`${
@@ -58,6 +48,16 @@ export default function Header({ compact = false }: HeaderProps) {
                 Data Dads doing Data Things
               </p>
             )}
+          </div>
+          <div className="relative shrink-0 flex items-center">
+            <Image
+              src="/leadout-mark-removebg-preview.png"
+              alt="Leadout Mark"
+              width={120}
+              height={120}
+              priority
+              className={`${compact ? "h-10 md:h-12" : "h-16 md:h-24 lg:h-28"} w-auto object-contain`}
+            />
           </div>
         </div>
       </div>
