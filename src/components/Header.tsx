@@ -30,31 +30,34 @@ export default function Header({ compact = false }: HeaderProps) {
         </nav>
       </div>
 
-      {/* Hero Headline Section with bold Swiss proportions and integrated logo mark */}
+      {/* Hero Headline Section with kinetic Pelotón Leadout hover animation */}
       <div className={`max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 xl:px-24 ${compact ? "pt-4 pb-4" : "pt-12 sm:pt-16 pb-8 sm:pb-12"}`}>
-        <div className="flex items-center gap-4 sm:gap-6 md:gap-8">
+        <Link
+          href="/"
+          className="group inline-flex items-center gap-4 sm:gap-6 md:gap-8 cursor-pointer select-none"
+        >
           <div>
             <h1
               className={`${
                 compact
                   ? "text-2xl sm:text-3xl md:text-4xl"
                   : "text-5xl sm:text-6xl lg:text-7xl xl:text-8xl"
-              } font-black tracking-tighter text-black leading-none`}
+              } font-black tracking-tighter text-black leading-none transition-transform duration-300 ease-out group-hover:translate-x-1.5`}
             >
               Leadout Analytics
             </h1>
           </div>
-          <div className="relative shrink-0 flex items-center">
+          <div className="relative shrink-0 flex items-center transition-all duration-300 ease-out group-hover:translate-x-3 group-hover:-translate-y-1.5 group-hover:scale-105">
             <Image
               src="/leadout-mark-removebg-preview.png"
               alt="Leadout Mark"
               width={120}
               height={120}
               priority
-              className={`${compact ? "h-8 sm:h-10 md:h-12" : "h-12 sm:h-16 md:h-20 lg:h-24 xl:h-28"} w-auto object-contain`}
+              className={`${compact ? "h-8 sm:h-10 md:h-12" : "h-12 sm:h-16 md:h-20 lg:h-24 xl:h-28"} w-auto object-contain transition-opacity duration-300 group-hover:drop-shadow-sm`}
             />
           </div>
-        </div>
+        </Link>
       </div>
     </header>
   );
