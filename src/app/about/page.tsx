@@ -14,10 +14,10 @@ export default function AboutPage() {
 
         <div className="space-y-6 text-xl leading-relaxed text-neutral-800 font-light">
           <p>
-            <strong className="font-bold text-black">Leadout Analytics</strong> documents the work of two analysts who investigate numbers, data visualization, digital storytelling, workflow improvements, and really anything else that gets our curious brains ticking.
+            <strong className="font-bold text-black">Leadout Analytics</strong> is the work of two analysts who investigate numbers, data visualization, digital storytelling, workflow improvements, and really anything else that gets our curious brains ticking.
           </p>
           <p>
-            We treat Leadout partially as a working archive for projects and a showcase for our abilities. We like feedback and ideas, so please reach out if you want us to work with you.
+            We treat Leadout partially as a working archive for projects and a showcase for our abilities. We like feedback and ideas, so please reach out if you want to work with us.
           </p>
         </div>
 
