@@ -14,29 +14,29 @@ export default function AboutPage() {
 
         <div className="space-y-6 text-xl leading-relaxed text-neutral-800 font-light">
           <p>
-            <strong className="font-bold text-black">Leadout Analytics</strong> documents the independent work of two curious analysts who investigate numbers, computational workflows, and visual communication.
+            <strong className="font-bold text-black">Leadout Analytics</strong> documents the work of two analysts who investigate numbers, data visualization, digital storytelling, workflow improvements, and really anything else that gets our curious brains ticking.
           </p>
           <p>
-            We treat this site as a working archive for projects that capture our attention. Our focus spans raw data pipelines, operational processes, and experimental charts designed to clarify complex findings.
+            We treat Leadout partially as a working archive for projects and a showcase for our abilities. We like feedback and ideas, so please reach out if you want us to work with you.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 pt-8">
           <div className="space-y-3">
             <h3 className="text-sm font-mono font-bold tracking-widest uppercase text-black">
-              GARTH
+              MARCUS
             </h3>
             <p className="text-neutral-600 text-sm leading-relaxed">
-              Data architecture, distributed streaming pipelines, micro-cadence sensor sampling, and edge computation in competitive cycling.
+              The less cool one.
             </p>
           </div>
 
           <div className="space-y-3">
             <h3 className="text-sm font-mono font-bold tracking-widest uppercase text-black">
-              WAYNE
+              MATT
             </h3>
             <p className="text-neutral-600 text-sm leading-relaxed">
-              Statistical modeling, normalized power heuristics, metabolic fatigue decay curves, and race-pacing optimization.
+              The cool one.
             </p>
           </div>
         </div>

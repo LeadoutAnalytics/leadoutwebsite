@@ -2,7 +2,7 @@ export interface PostMeta {
   title: string;
   slug: string;
   date: string;
-  author: "Garth" | "Wayne" | string;
+  author: "Marcus" | "Matt" | string;
   summary: string;
   category?: string;
   readingTime?: string;

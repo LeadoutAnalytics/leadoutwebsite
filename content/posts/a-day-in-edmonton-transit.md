@@ -1,6 +1,6 @@
 ---
 title: "One Transit Day in Edmonton"
-author: "Garth"
+author: "Matt"
 date: "2026-11-01"
 summary: "An animated map of a typical Wednesday across Edmonton, showing the scheduled paths and timing of all city buses and trains from morning rollouts to the final late-night runs."
 category: "Transit Data"

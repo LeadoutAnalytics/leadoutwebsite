@@ -11,8 +11,8 @@ interface FilteredPostListProps {
 export default function FilteredPostList({ initialPosts }: FilteredPostListProps) {
   const [selectedAuthor, setSelectedAuthor] = useState<string>("ALL");
 
-  const garthCount = initialPosts.filter((p) => p.author.toLowerCase() === "garth").length;
-  const wayneCount = initialPosts.filter((p) => p.author.toLowerCase() === "wayne").length;
+  const marcusCount = initialPosts.filter((p) => p.author.toLowerCase() === "marcus").length;
+  const mattCount = initialPosts.filter((p) => p.author.toLowerCase() === "matt").length;
   const totalCount = initialPosts.length;
 
   const filteredPosts =
@@ -45,25 +45,25 @@ export default function FilteredPostList({ initialPosts }: FilteredPostListProps
           </button>
 
           <button
-            onClick={() => setSelectedAuthor("GARTH")}
+            onClick={() => setSelectedAuthor("MARCUS")}
             className={`pb-2 transition-all relative ${
-              selectedAuthor === "GARTH"
+              selectedAuthor === "MARCUS"
                 ? "text-black border-b-2 border-black"
                 : "text-neutral-400 hover:text-black"
             }`}
           >
-            GARTH ({garthCount})
+            MARCUS ({marcusCount})
           </button>
 
           <button
-            onClick={() => setSelectedAuthor("WAYNE")}
+            onClick={() => setSelectedAuthor("MATT")}
             className={`pb-2 transition-all relative ${
-              selectedAuthor === "WAYNE"
+              selectedAuthor === "MATT"
                 ? "text-black border-b-2 border-black"
                 : "text-neutral-400 hover:text-black"
             }`}
           >
-            WAYNE ({wayneCount})
+            MATT ({mattCount})
           </button>
         </div>
       </div>
