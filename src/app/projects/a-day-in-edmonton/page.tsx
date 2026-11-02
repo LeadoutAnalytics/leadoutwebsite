@@ -14,7 +14,7 @@ export default function DayInEdmontonPage() {
     <div className="min-h-screen bg-white text-black font-sans selection:bg-black selection:text-white">
       <Header compact />
 
-      <main className="max-w-7xl mx-auto px-6 pt-2 pb-24">
+      <main className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 xl:px-24 pt-2 pb-24">
         {/* Breadcrumb / Back Link */}
         <div className="flex items-center justify-between pb-4 border-b border-neutral-100">
           <Link

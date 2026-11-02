@@ -158,15 +158,15 @@ export default function FilteredPostList({ initialPosts }: FilteredPostListProps
             </button>
           </div>
         ) : (
-          <div className="divide-y-0 space-y-16">
+          <div className="divide-y-0 space-y-16 sm:space-y-20">
             {filteredPosts.map((post, idx) => (
               <article
                 key={post.slug}
                 className="group relative transition-opacity hover:opacity-95"
               >
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start">
                   {/* Meta column: Index, Date, Author, Tags */}
-                  <div className="md:col-span-3 text-xs font-sans space-y-3 text-neutral-400">
+                  <div className="lg:col-span-3 text-xs font-sans space-y-3 text-neutral-400">
                     <div className="text-black font-extrabold tracking-tight">
                       [{String(idx + 1).padStart(2, "0")}]
                     </div>
@@ -212,8 +212,8 @@ export default function FilteredPostList({ initialPosts }: FilteredPostListProps
                   </div>
 
                   {/* Content column: Title and Summary */}
-                  <div className="md:col-span-9 space-y-4">
-                    <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight text-black group-hover:text-neutral-700 transition-colors">
+                  <div className="lg:col-span-9 space-y-4">
+                    <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-black group-hover:text-neutral-700 transition-colors">
                       <Link
                         href={post.projectUrl || `/posts/${post.slug}`}
                         className="focus:outline-none"
@@ -221,7 +221,7 @@ export default function FilteredPostList({ initialPosts }: FilteredPostListProps
                         {post.title}
                       </Link>
                     </h2>
-                    <p className="text-neutral-600 text-base md:text-lg leading-relaxed max-w-3xl">
+                    <p className="text-neutral-600 text-base sm:text-lg md:text-xl leading-relaxed max-w-4xl font-light">
                       {post.summary}
                     </p>
                     <div className="pt-2">

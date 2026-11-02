@@ -5,7 +5,7 @@ export default function AboutPage() {
     <div className="min-h-screen bg-white text-black font-sans selection:bg-black selection:text-white">
       <Header />
 
-      <main className="max-w-4xl mx-auto px-6 py-16 space-y-12">
+      <main className="max-w-4xl mx-auto px-6 sm:px-10 lg:px-16 xl:px-24 py-16 space-y-12">
         <div className="border-b border-neutral-100 pb-4">
           <span className="text-xs font-mono font-bold tracking-widest uppercase">
             ABOUT / LEADOUT ANALYTICS
