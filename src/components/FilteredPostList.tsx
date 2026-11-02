@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
+import { useSearchParams, useRouter } from "next/navigation";
 import { PostMeta } from "@/types/post";
 
 interface FilteredPostListProps {
@@ -9,32 +10,108 @@ interface FilteredPostListProps {
 }
 
 export default function FilteredPostList({ initialPosts }: FilteredPostListProps) {
+  const searchParams = useSearchParams();
+  const router = useRouter();
+
   const [selectedAuthor, setSelectedAuthor] = useState<string>("ALL");
+  const [selectedTag, setSelectedTag] = useState<string | null>(null);
+
+  // Sync state from query string on load/change
+  useEffect(() => {
+    const tagParam = searchParams.get("tag");
+    const authorParam = searchParams.get("author");
+
+    if (tagParam) {
+      setSelectedTag(tagParam.toUpperCase().trim());
+    } else {
+      setSelectedTag(null);
+    }
+
+    if (authorParam) {
+      setSelectedAuthor(authorParam.toUpperCase().trim());
+    }
+  }, [searchParams]);
+
+  const setTagFilter = (tag: string | null) => {
+    setSelectedTag(tag);
+    const params = new URLSearchParams(window.location.search);
+    if (tag) {
+      params.set("tag", tag);
+    } else {
+      params.delete("tag");
+    }
+    const query = params.toString();
+    router.push(query ? `/?${query}` : "/", { scroll: false });
+  };
+
+  const setAuthorFilter = (author: string) => {
+    setSelectedAuthor(author);
+    const params = new URLSearchParams(window.location.search);
+    if (author !== "ALL") {
+      params.set("author", author);
+    } else {
+      params.delete("author");
+    }
+    const query = params.toString();
+    router.push(query ? `/?${query}` : "/", { scroll: false });
+  };
+
+  const clearAllFilters = () => {
+    setSelectedAuthor("ALL");
+    setSelectedTag(null);
+    router.push("/", { scroll: false });
+  };
+
+  // Filter pipeline: author + tag
+  const filteredPosts = initialPosts.filter((post) => {
+    const matchesAuthor =
+      selectedAuthor === "ALL" || post.author.toUpperCase() === selectedAuthor.toUpperCase();
+
+    const postTags =
+      post.tags && post.tags.length > 0
+        ? post.tags.map((t) => t.toUpperCase().trim())
+        : [post.category ? post.category.toUpperCase().trim() : "DATA"];
+
+    const matchesTag = selectedTag ? postTags.includes(selectedTag) : true;
+
+    return matchesAuthor && matchesTag;
+  });
 
   const marcusCount = initialPosts.filter((p) => p.author.toLowerCase() === "marcus").length;
   const mattCount = initialPosts.filter((p) => p.author.toLowerCase() === "matt").length;
   const totalCount = initialPosts.length;
 
-  const filteredPosts =
-    selectedAuthor === "ALL"
-      ? initialPosts
-      : initialPosts.filter((p) => p.author.toUpperCase() === selectedAuthor.toUpperCase());
-
   return (
     <section className="w-full">
-      {/* Sub-header Filter Bar directly from screenshot */}
+      {/* Sub-header Filter Bar */}
       <div className="flex flex-wrap items-center justify-between gap-6 pb-6 pt-4 border-b border-neutral-100">
-        {/* Left Filter Pill */}
+        {/* Left Filter Pill / Active Filter State */}
         <div className="flex items-center text-xs font-mono font-bold tracking-widest uppercase">
           <span className="bg-black text-white px-2 py-0.5 mr-2">FILTER</span>
           <span className="text-neutral-400 mr-2">/</span>
-          <span className="text-neutral-800">PORTFOLIO</span>
+          {selectedTag ? (
+            <div className="flex items-center space-x-2">
+              <span className="text-neutral-800">TAG:</span>
+              <span className="bg-neutral-900 text-white px-2 py-0.5 text-[11px]">
+                {selectedTag}
+              </span>
+              <button
+                onClick={() => setTagFilter(null)}
+                className="text-neutral-400 hover:text-black transition-colors ml-1 font-bold underline"
+                title="Clear tag filter"
+              >
+                [CLEAR ✕]
+              </button>
+            </div>
+          ) : (
+            <span className="text-neutral-800">PORTFOLIO</span>
+          )}
         </div>
 
         {/* Right Author Tabs with underlines */}
         <div className="flex items-center space-x-8 text-xs font-mono font-bold tracking-widest uppercase">
           <button
-            onClick={() => setSelectedAuthor("ALL")}
+            onClick={() => setAuthorFilter("ALL")}
             className={`pb-2 transition-all relative ${
               selectedAuthor === "ALL"
                 ? "text-black border-b-2 border-black"
@@ -45,7 +122,7 @@ export default function FilteredPostList({ initialPosts }: FilteredPostListProps
           </button>
 
           <button
-            onClick={() => setSelectedAuthor("MARCUS")}
+            onClick={() => setAuthorFilter("MARCUS")}
             className={`pb-2 transition-all relative ${
               selectedAuthor === "MARCUS"
                 ? "text-black border-b-2 border-black"
@@ -56,7 +133,7 @@ export default function FilteredPostList({ initialPosts }: FilteredPostListProps
           </button>
 
           <button
-            onClick={() => setSelectedAuthor("MATT")}
+            onClick={() => setAuthorFilter("MATT")}
             className={`pb-2 transition-all relative ${
               selectedAuthor === "MATT"
                 ? "text-black border-b-2 border-black"
@@ -71,8 +148,14 @@ export default function FilteredPostList({ initialPosts }: FilteredPostListProps
       {/* Borderless Swiss Post Cascade */}
       <div className="pt-12 pb-24">
         {filteredPosts.length === 0 ? (
-          <div className="py-20 text-neutral-400 text-sm font-mono uppercase tracking-wider">
-            No entries found for this selection.
+          <div className="py-20 text-neutral-400 text-sm font-mono uppercase tracking-wider space-y-4">
+            <div>No entries found matching this selection.</div>
+            <button
+              onClick={clearAllFilters}
+              className="inline-block bg-black text-white px-3 py-1.5 text-xs font-mono font-bold hover:bg-neutral-800 transition-colors"
+            >
+              RESET ALL FILTERS
+            </button>
           </div>
         ) : (
           <div className="divide-y-0 space-y-16">
@@ -92,30 +175,36 @@ export default function FilteredPostList({ initialPosts }: FilteredPostListProps
                     </div>
                     <div className="font-medium text-neutral-500">{post.date}</div>
 
-                    {/* Solid Color Sharp-Cornered Tag System */}
+                    {/* Interactive Solid Color Sharp-Cornered Tag System */}
                     <div className="flex flex-wrap gap-1.5 pt-1">
                       {(post.tags && post.tags.length > 0 ? post.tags : [post.category || "DATA"]).map(
                         (tag) => {
                           const normalized = tag.toUpperCase().trim();
-                          // Swiss solid color pairings derived directly from brand palette
-                          let bgClass = "bg-black text-white";
+                          const isActive = selectedTag === normalized;
+
+                          let bgClass = "bg-black text-white hover:bg-neutral-800";
                           if (normalized.includes("TRANSIT")) {
-                            bgClass = "bg-blue-600 text-white";
+                            bgClass = "bg-blue-600 text-white hover:bg-blue-700";
                           } else if (normalized.includes("EDMONTON")) {
-                            bgClass = "bg-amber-500 text-black";
+                            bgClass = "bg-amber-500 text-black hover:bg-amber-400";
                           } else if (normalized.includes("SPATIAL") || normalized.includes("MAP")) {
-                            bgClass = "bg-red-600 text-white";
+                            bgClass = "bg-red-600 text-white hover:bg-red-700";
                           } else if (normalized.includes("STAT")) {
-                            bgClass = "bg-emerald-600 text-white";
+                            bgClass = "bg-emerald-600 text-white hover:bg-emerald-700";
                           }
 
                           return (
-                            <span
+                            <button
                               key={tag}
-                              className={`rounded-none px-2 py-0.5 text-[10px] font-mono font-bold tracking-widest uppercase inline-block ${bgClass}`}
+                              onClick={() => setTagFilter(isActive ? null : normalized)}
+                              title={isActive ? `Clear tag filter: ${tag}` : `Filter by tag: ${tag}`}
+                              className={`rounded-none px-2 py-0.5 text-[10px] font-mono font-bold tracking-widest uppercase inline-flex items-center transition-transform active:scale-95 cursor-pointer ${bgClass} ${
+                                isActive ? "ring-2 ring-black ring-offset-2" : ""
+                              }`}
                             >
-                              {tag}
-                            </span>
+                              <span>{tag}</span>
+                              {isActive && <span className="ml-1 text-[8px]">✕</span>}
+                            </button>
                           );
                         }
                       )}
