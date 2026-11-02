@@ -142,39 +142,6 @@ export default function DayInEdmontonBirdsEyeView() {
       onMouseLeave={() => setShowControls(false)}
       className="relative w-full rounded-none bg-slate-950 border border-slate-800 text-slate-100 overflow-hidden group select-none font-sans"
     >
-      {/* Top Header HUD */}
-      <div className="flex flex-wrap items-center justify-between px-6 py-4 bg-slate-900/90 border-b border-slate-800 backdrop-blur-sm gap-4">
-        <div className="flex items-center space-x-3">
-          <span className="flex h-2.5 w-2.5 relative">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-cyan-500"></span>
-          </span>
-          <div className="text-xs font-mono font-bold tracking-widest uppercase text-slate-200">
-            ETS / BIRDS-EYE TRANSIT SIMULATION
-          </div>
-          <span className="text-slate-600">|</span>
-          <div className="text-xs font-mono text-slate-400 hidden sm:inline">
-            CENTER: [53.5461°N, 113.4938°W]
-          </div>
-        </div>
-
-        {/* Live Simulation Clock HUD */}
-        <div className="flex items-center space-x-4">
-          <div className="flex items-center space-x-2 bg-slate-950 px-3 py-1.5 border border-slate-800 shadow-[2px_2px_0px_0px_#000]">
-            <Clock className="w-3.5 h-3.5 text-cyan-400" />
-            <span className="text-xs font-mono text-slate-400 tracking-wider">SIM TIME:</span>
-            <span className="text-sm font-mono font-bold text-white tracking-widest min-w-[70px]">
-              {currentTimeStr}
-            </span>
-          </div>
-
-          <div className="hidden md:flex items-center space-x-2 text-[11px] font-mono text-slate-400 bg-slate-950 px-2.5 py-1.5 border border-slate-800">
-            <Radio className="w-3 h-3 text-emerald-400" />
-            <span>60 FPS RECORDED HUD</span>
-          </div>
-        </div>
-      </div>
-
       {/* Main Video Viewport */}
       <div className="relative aspect-video w-full bg-black overflow-hidden flex items-center justify-center">
         <video
