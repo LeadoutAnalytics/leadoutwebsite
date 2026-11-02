@@ -83,15 +83,15 @@ export default function FilteredPostList({ initialPosts }: FilteredPostListProps
               >
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
                   {/* Meta column: Index, Date, Author, Category */}
-                  <div className="md:col-span-3 text-xs font-mono space-y-2 text-neutral-400">
-                    <div className="text-black font-bold tracking-wider">
+                  <div className="md:col-span-3 text-xs font-sans space-y-2 text-neutral-400">
+                    <div className="text-black font-extrabold tracking-tight">
                       [{String(idx + 1).padStart(2, "0")}]
                     </div>
-                    <div className="text-neutral-800 uppercase font-semibold">
+                    <div className="text-neutral-800 uppercase font-bold tracking-wider">
                       {post.author}
                     </div>
-                    <div>{post.date}</div>
-                    <div className="inline-block uppercase tracking-wider text-neutral-500 bg-neutral-100 px-2 py-0.5 text-[10px]">
+                    <div className="font-medium text-neutral-500">{post.date}</div>
+                    <div className="inline-block uppercase tracking-wider font-semibold text-neutral-600 bg-neutral-100 px-2 py-0.5 text-[10px]">
                       {post.category}
                     </div>
                   </div>
