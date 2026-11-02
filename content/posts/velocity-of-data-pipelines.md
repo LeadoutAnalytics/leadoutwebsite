@@ -2,8 +2,8 @@
 title: "The Velocity of Data Pipelines in High-Cadence Cycling"
 author: "Garth"
 date: "2026-10-20"
-summary: "Deconstructing telemetry streams, sampling frequency trade-offs, and how real-time power meter telemetry mirrors modern enterprise streaming architecture."
-category: "Telemetry"
+summary: "Deconstructing sensor data streams, sampling frequency trade-offs, and how real-time power meter metrics mirror modern enterprise streaming architecture."
+category: "Data Streaming"
 featured: true
 ---
 

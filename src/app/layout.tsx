@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Leadout Analytics | Data Dads doing Data Things",
-  description: "Swiss minimalistic endurance analytics, telemetry pipelines, and physiological modeling.",
+  description: "Swiss minimalistic endurance analytics, streaming data pipelines, and physiological modeling.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

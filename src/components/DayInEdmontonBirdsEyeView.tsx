@@ -142,7 +142,7 @@ export default function DayInEdmontonBirdsEyeView() {
       onMouseLeave={() => setShowControls(false)}
       className="relative w-full rounded-none bg-slate-950 border border-slate-800 text-slate-100 overflow-hidden group select-none font-sans"
     >
-      {/* Top Telemetry Header HUD */}
+      {/* Top Header HUD */}
       <div className="flex flex-wrap items-center justify-between px-6 py-4 bg-slate-900/90 border-b border-slate-800 backdrop-blur-sm gap-4">
         <div className="flex items-center space-x-3">
           <span className="flex h-2.5 w-2.5 relative">
@@ -150,7 +150,7 @@ export default function DayInEdmontonBirdsEyeView() {
             <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-cyan-500"></span>
           </span>
           <div className="text-xs font-mono font-bold tracking-widest uppercase text-slate-200">
-            ETS / BIRDS-EYE TRANSIT TELEMETRY
+            ETS / BIRDS-EYE TRANSIT SIMULATION
           </div>
           <span className="text-slate-600">|</span>
           <div className="text-xs font-mono text-slate-400 hidden sm:inline">

@@ -10,6 +10,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 
 ### Rule: Minimal Editorial Scope & Zero Extraneous Copy
-- NEVER add decorative unrequested badges, simulated archive tags, fake serial numbers (e.g. `TELEMETRY ARCHIVE #04`), or unsolicited secondary categorisation headers (e.g. `URBAN SPATIAL MODELING / CITY OF EDMONTON`).
+- NEVER add decorative unrequested badges, simulated archive tags, fake serial numbers, or unsolicited secondary categorisation headers.
+- NEVER use the word "telemetry" across any copy, headings, labels, metadata, or comments. Use plain terms such as "data", "sensor streams", "metrics", or "scheduled feeds".
 - Adhere strictly and solely to the copy and elements explicitly requested. Do not improvise labels or filler metadata.
 - For dedicated project pages, use the compact header layout (`<Header compact />`) to minimise vertical clearance and dedicate maximal screen real estate to primary data artifacts and visualizers.

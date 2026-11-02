@@ -27,7 +27,7 @@ export default function AboutPage() {
               GARTH
             </h3>
             <p className="text-neutral-600 text-sm leading-relaxed">
-              Data architecture, distributed streaming telemetry, micro-cadence sensor sampling, and edge computation in competitive cycling.
+              Data architecture, distributed streaming pipelines, micro-cadence sensor sampling, and edge computation in competitive cycling.
             </p>
           </div>
 

@@ -16,4 +16,4 @@ Behind a rider outputting 1,100 Watts at 65 km/h, the trailing slipstream provid
 ### What the Numbers Dictate
 - Positioning within 0.5 meters yields maximal wattage preservation.
 - Early leadouts fail when pacing overlooks atmospheric headwind gradients.
-- Micro-positioning decisions in the red zone are quantifiable through vector telemetry.
+- Micro-positioning decisions in the red zone are quantifiable through vector motion tracking.

@@ -6,7 +6,7 @@ import { ArrowLeft } from "lucide-react";
 export const metadata = {
   title: "One Transit Day in Edmonton | Leadout Analytics",
   description:
-    "24-hour transit telemetry simulation across the City of Edmonton transit grid, tracking bus routes and LRT networks from 3:30 AM to 12:57 AM.",
+    "24-hour transit simulation across the City of Edmonton transit grid, tracking bus routes and LRT networks from 3:30 AM to 12:57 AM.",
 };
 
 export default function DayInEdmontonPage() {
