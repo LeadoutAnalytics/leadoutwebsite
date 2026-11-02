@@ -34,6 +34,7 @@ export function getAllPosts(): PostMeta[] {
         category: data.category || "Data",
         featured: Boolean(data.featured),
         readingTime,
+        projectUrl: data.projectUrl || undefined,
       } as PostMeta;
     });
 

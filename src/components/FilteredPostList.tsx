@@ -99,7 +99,10 @@ export default function FilteredPostList({ initialPosts }: FilteredPostListProps
                   {/* Content column: Title and Summary */}
                   <div className="md:col-span-9 space-y-4">
                     <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight text-black group-hover:text-neutral-700 transition-colors">
-                      <Link href={`/posts/${post.slug}`} className="focus:outline-none">
+                      <Link
+                        href={post.projectUrl || `/posts/${post.slug}`}
+                        className="focus:outline-none"
+                      >
                         {post.title}
                       </Link>
                     </h2>
@@ -108,10 +111,10 @@ export default function FilteredPostList({ initialPosts }: FilteredPostListProps
                     </p>
                     <div className="pt-2">
                       <Link
-                        href={`/posts/${post.slug}`}
+                        href={post.projectUrl || `/posts/${post.slug}`}
                         className="inline-flex items-center text-xs font-mono font-bold tracking-widest uppercase text-black hover:opacity-60 transition-opacity"
                       >
-                        READ ENTRY →
+                        {post.projectUrl ? "VIEW VISUALIZATION →" : "READ ENTRY →"}
                       </Link>
                     </div>
                   </div>

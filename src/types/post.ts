@@ -7,6 +7,7 @@ export interface PostMeta {
   category?: string;
   readingTime?: string;
   featured?: boolean;
+  projectUrl?: string;
 }
 
 export interface Post extends PostMeta {
