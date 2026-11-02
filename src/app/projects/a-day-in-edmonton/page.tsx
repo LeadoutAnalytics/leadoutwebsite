@@ -32,7 +32,7 @@ export default function DayInEdmontonPage() {
             One Transit Day in Edmonton
           </h1>
           <p className="mt-3 text-base md:text-lg text-neutral-600 leading-relaxed font-light">
-            A continuous simulation tracking scheduled transit runs across Edmonton from 3:30 AM through 12:57 AM.
+            An animated map of a typical Wednesday across Edmonton, showing the scheduled paths and timing of all city buses and trains from morning rollouts to the final late-night runs.
           </p>
         </div>
 

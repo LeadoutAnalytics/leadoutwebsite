@@ -2,8 +2,8 @@
 title: "One Transit Day in Edmonton"
 author: "Garth"
 date: "2026-11-01"
-summary: "High-cadence 60 FPS spatial reconstruction of Edmonton's transit grid from 3:30 AM launch through 12:57 AM final run, tracking bus corridors and LRT lines from an orthogonal bird's-eye vantage."
-category: "Spatial Telemetry"
+summary: "An animated map of a typical Wednesday across Edmonton, showing the scheduled paths and timing of all city buses and trains from morning rollouts to the final late-night runs."
+category: "Transit Data"
 featured: true
 projectUrl: "/projects/a-day-in-edmonton"
 ---
