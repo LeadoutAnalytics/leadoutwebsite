@@ -43,11 +43,6 @@ export default function Header({ compact = false }: HeaderProps) {
             >
               Leadout Analytics
             </h1>
-            {!compact && (
-              <p className="mt-3 md:mt-4 text-lg sm:text-xl md:text-2xl font-normal text-neutral-500 tracking-tight">
-                Data Dads doing Data Things
-              </p>
-            )}
           </div>
           <div className="relative shrink-0 flex items-center">
             <Image

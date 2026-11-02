@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Leadout Analytics | Data Dads doing Data Things",
+  title: "Leadout Analytics",
   description: "Swiss minimalistic endurance analytics, streaming data pipelines, and physiological modeling.",
 };
 
