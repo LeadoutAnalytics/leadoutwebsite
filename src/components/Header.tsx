@@ -1,11 +1,15 @@
 import Link from "next/link";
 import Image from "next/image";
 
-export default function Header() {
+interface HeaderProps {
+  compact?: boolean;
+}
+
+export default function Header({ compact = false }: HeaderProps) {
   return (
     <header className="w-full bg-white text-black">
       {/* Top micro-nav matching exact Swiss layout */}
-      <div className="max-w-7xl mx-auto px-6 pt-8 pb-4 flex items-center justify-between">
+      <div className={`max-w-7xl mx-auto px-6 ${compact ? "pt-4 pb-2" : "pt-8 pb-4"} flex items-center justify-between`}>
         <Link
           href="/"
           className="text-xs font-black tracking-widest uppercase hover:opacity-70 transition-opacity"
@@ -27,25 +31,33 @@ export default function Header() {
       </div>
 
       {/* Hero Headline Section with bold Swiss proportions and integrated logo mark */}
-      <div className="max-w-7xl mx-auto px-6 pt-16 pb-12">
-        <div className="flex items-center gap-6 md:gap-8">
+      <div className={`max-w-7xl mx-auto px-6 ${compact ? "pt-4 pb-4" : "pt-16 pb-12"}`}>
+        <div className="flex items-center gap-4 md:gap-6">
           <div className="relative shrink-0 flex items-center">
             <Image
               src="/leadout-mark.png"
               alt="Leadout Mark"
-              width={160}
-              height={160}
+              width={120}
+              height={120}
               priority
-              className="h-16 md:h-24 lg:h-28 w-auto object-contain"
+              className={`${compact ? "h-10 md:h-12" : "h-16 md:h-24 lg:h-28"} w-auto object-contain`}
             />
           </div>
           <div>
-            <h1 className="text-6xl md:text-8xl font-black tracking-tighter text-black leading-none">
+            <h1
+              className={`${
+                compact
+                  ? "text-3xl md:text-4xl"
+                  : "text-6xl md:text-8xl"
+              } font-black tracking-tighter text-black leading-none`}
+            >
               Leadout Analytics
             </h1>
-            <p className="mt-3 md:mt-4 text-xl md:text-2xl font-normal text-neutral-500 tracking-tight">
-              Data Dads doing Data Things
-            </p>
+            {!compact && (
+              <p className="mt-3 md:mt-4 text-xl md:text-2xl font-normal text-neutral-500 tracking-tight">
+                Data Dads doing Data Things
+              </p>
+            )}
           </div>
         </div>
       </div>

@@ -12,11 +12,11 @@ export const metadata = {
 export default function DayInEdmontonPage() {
   return (
     <div className="min-h-screen bg-white text-black font-sans selection:bg-black selection:text-white">
-      <Header />
+      <Header compact />
 
-      <main className="max-w-7xl mx-auto px-6 pt-6 pb-24">
+      <main className="max-w-7xl mx-auto px-6 pt-2 pb-24">
         {/* Breadcrumb / Back Link */}
-        <div className="flex items-center justify-between pb-8 border-b border-neutral-100">
+        <div className="flex items-center justify-between pb-4 border-b border-neutral-100">
           <Link
             href="/"
             className="inline-flex items-center space-x-2 text-xs font-mono font-bold tracking-widest uppercase hover:opacity-60 transition-opacity"
@@ -24,28 +24,20 @@ export default function DayInEdmontonPage() {
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>RETURN TO PORTFOLIO</span>
           </Link>
-
-          <div className="flex items-center space-x-2 text-xs font-mono text-neutral-400 uppercase tracking-widest">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block animate-pulse"></span>
-            <span>TELEMETRY ARCHIVE #04</span>
-          </div>
         </div>
 
         {/* Project Title & Context */}
-        <div className="pt-10 pb-8 max-w-4xl">
-          <div className="text-xs font-mono font-bold tracking-widest text-neutral-400 uppercase mb-3">
-            URBAN SPATIAL MODELING / CITY OF EDMONTON
-          </div>
-          <h1 className="text-4xl md:text-6xl font-black tracking-tight leading-tight">
+        <div className="pt-6 pb-6 max-w-4xl">
+          <h1 className="text-3xl md:text-5xl font-black tracking-tight leading-tight">
             A Day in Edmonton: Bird&apos;s-Eye Transit Telemetry
           </h1>
-          <p className="mt-4 text-lg md:text-xl text-neutral-600 leading-relaxed font-light">
-            A continuous simulation tracking every scheduled transit run across Edmonton from 3:30 AM through 12:57 AM. Visualised at 60 FPS from an orthogonal bird&apos;s-eye vantage over the North Saskatchewan River valley.
+          <p className="mt-3 text-base md:text-lg text-neutral-600 leading-relaxed font-light">
+            A continuous simulation tracking scheduled transit runs across Edmonton from 3:30 AM through 12:57 AM.
           </p>
         </div>
 
         {/* Interactive Video Player Component */}
-        <div className="my-8">
+        <div className="my-4">
           <DayInEdmontonBirdsEyeView />
         </div>
 
