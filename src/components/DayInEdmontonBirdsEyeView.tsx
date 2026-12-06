@@ -143,7 +143,7 @@ export default function DayInEdmontonBirdsEyeView() {
       className="relative w-full rounded-none bg-slate-950 border border-slate-800 text-slate-100 overflow-hidden group select-none font-sans"
     >
       {/* Main Video Viewport */}
-      <div className="relative aspect-video w-full bg-black overflow-hidden flex items-center justify-center">
+      <div className="relative aspect-video max-h-[45vh] w-full bg-black overflow-hidden flex items-center justify-center">
         <video
           ref={videoRef}
           src="/videos/ETS_A_Day_in_Edmonton_BirdsEye.mp4"
@@ -176,23 +176,36 @@ export default function DayInEdmontonBirdsEyeView() {
         <div className="relative w-full">
           {/* Milestone markers along scrubber */}
           <div className="relative w-full h-5 mb-1">
-            {MILESTONES.map((m) => (
-              <button
-                key={m.label}
-                onClick={() => jumpToMilestone(m.pct)}
-                style={{ left: `${m.pct * 100}%` }}
-                className="absolute -translate-x-1/2 top-0 group/tick flex flex-col items-center focus:outline-none"
-              >
-                <div
-                  className={`w-0.5 h-2 transition-colors ${
-                    progress >= m.pct ? "bg-cyan-400" : "bg-slate-700"
-                  } group-hover/tick:bg-white`}
-                />
-                <span className="text-[9px] font-mono tracking-wider text-slate-500 uppercase mt-0.5 whitespace-nowrap group-hover/tick:text-slate-200 transition-colors">
-                  {m.label}
-                </span>
-              </button>
-            ))}
+            {MILESTONES.map((m) => {
+              const isStart = m.pct === 0;
+              const isEnd = m.pct === 1;
+              const isNearEnd = m.pct > 0.9 && !isEnd;
+              const posClass = isStart
+                ? "left-0 items-start"
+                : isEnd
+                ? "right-0 items-end"
+                : isNearEnd
+                ? "-translate-x-[115%] items-end"
+                : "-translate-x-1/2 items-center";
+
+              return (
+                <button
+                  key={m.label}
+                  onClick={() => jumpToMilestone(m.pct)}
+                  style={isEnd ? undefined : { left: `${m.pct * 100}%` }}
+                  className={`absolute top-0 group/tick flex flex-col ${posClass} focus:outline-none`}
+                >
+                  <div
+                    className={`w-0.5 h-2 transition-colors ${
+                      progress >= m.pct ? "bg-cyan-400" : "bg-slate-600"
+                    } group-hover/tick:bg-white`}
+                  />
+                  <span className="text-[10px] font-sans font-medium tracking-wide text-slate-300 uppercase mt-0.5 whitespace-nowrap group-hover/tick:text-white transition-colors">
+                    {m.label}
+                  </span>
+                </button>
+              );
+            })}
           </div>
 
           {/* Range Scrubber */}
@@ -208,7 +221,7 @@ export default function DayInEdmontonBirdsEyeView() {
         </div>
 
         {/* Milestone Time Readouts */}
-        <div className="flex justify-between text-[10px] font-mono text-slate-500 pt-1 pb-2">
+        <div className="flex justify-between text-[11px] font-sans tabular-nums text-slate-300 pt-1 pb-2">
           <span>3:30 AM (LAUNCH)</span>
           <span className="hidden sm:inline">12:00 PM (MIDDAY)</span>
           <span>12:57 AM (FINAL RUN)</span>
@@ -245,7 +258,7 @@ export default function DayInEdmontonBirdsEyeView() {
         </div>
 
         {/* Center: Transit Mode Color Legends */}
-        <div className="hidden lg:flex items-center space-x-4 text-[11px] font-mono text-slate-400">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] font-sans font-medium tabular-nums text-slate-300">
           <div className="flex items-center space-x-1.5">
             <span className="w-2.5 h-2.5 rounded-none bg-sky-400 inline-block shadow-[1px_1px_0px_0px_#000]"></span>
             <span>BUS</span>

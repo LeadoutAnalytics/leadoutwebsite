@@ -86,7 +86,7 @@ export default function FilteredPostList({ initialPosts }: FilteredPostListProps
       {/* Sub-header Filter Bar */}
       <div className="flex flex-wrap items-center justify-between gap-6 pb-6 pt-4 border-b border-neutral-100">
         {/* Left Filter Pill / Active Filter State */}
-        <div className="flex items-center text-xs font-mono font-bold tracking-widest uppercase">
+        <div className="flex items-center text-xs font-sans font-bold tracking-widest uppercase tabular-nums">
           <span className="bg-black text-white px-2 py-0.5 mr-2">FILTER</span>
           <span className="text-neutral-400 mr-2">/</span>
           {selectedTag ? (
@@ -109,7 +109,7 @@ export default function FilteredPostList({ initialPosts }: FilteredPostListProps
         </div>
 
         {/* Right Author Tabs with underlines */}
-        <div className="flex items-center space-x-8 text-xs font-mono font-bold tracking-widest uppercase">
+        <div className="flex items-center space-x-8 text-xs font-sans font-bold tracking-widest uppercase tabular-nums">
           <button
             onClick={() => setAuthorFilter("ALL")}
             className={`pb-2 transition-all relative ${

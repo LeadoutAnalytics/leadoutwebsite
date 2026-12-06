@@ -1,11 +1,19 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 
 interface HeaderProps {
   compact?: boolean;
 }
 
 export default function Header({ compact = false }: HeaderProps) {
+  const pathname = usePathname();
+  const navLinkClass = (href: string) =>
+    pathname === href
+      ? "text-black transition-colors"
+      : "hover:text-black transition-colors";
   return (
     <header className="w-full bg-white text-black">
       {/* Top micro-nav matching exact Swiss layout */}
@@ -18,13 +26,13 @@ export default function Header({ compact = false }: HeaderProps) {
         </Link>
 
         <nav className="flex items-center space-x-8 sm:space-x-10 text-xs font-semibold text-neutral-500 tracking-widest uppercase">
-          <Link href="/" className="text-black hover:text-black transition-colors">
+          <Link href="/" className={navLinkClass("/")}>
             HOME
           </Link>
-          <Link href="/project-index" className="hover:text-black transition-colors">
+          <Link href="/project-index" className={navLinkClass("/project-index")}>
             PROJECT INDEX
           </Link>
-          <Link href="/about" className="hover:text-black transition-colors">
+          <Link href="/about" className={navLinkClass("/about")}>
             ABOUT US
           </Link>
         </nav>
@@ -37,15 +45,15 @@ export default function Header({ compact = false }: HeaderProps) {
           className="group inline-flex items-center gap-4 sm:gap-6 md:gap-8 cursor-pointer select-none"
         >
           <div>
-            <h1
-              className={`${
-                compact
-                  ? "text-2xl sm:text-3xl md:text-4xl"
-                  : "text-5xl sm:text-6xl lg:text-7xl xl:text-8xl"
-              } font-black tracking-tighter text-black leading-none transition-transform duration-300 ease-out group-hover:translate-x-1.5`}
-            >
-              Leadout Analytics
-            </h1>
+            {compact ? (
+              <span className="block text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-black leading-none transition-transform duration-300 ease-out group-hover:translate-x-1.5">
+                Leadout Analytics
+              </span>
+            ) : (
+              <h1 className="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-black tracking-tight text-black leading-none transition-transform duration-300 ease-out group-hover:translate-x-1.5">
+                Leadout Analytics
+              </h1>
+            )}
           </div>
           <div className="relative shrink-0 flex items-center transition-all duration-300 ease-out group-hover:translate-x-3 group-hover:-translate-y-1.5 group-hover:scale-105">
             <Image
