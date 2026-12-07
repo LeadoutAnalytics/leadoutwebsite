@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getAllPosts, getPostBySlug } from "@/lib/posts";
@@ -13,7 +14,7 @@ export async function generateStaticParams() {
   }));
 }
 
-export default async function PostPage({ params }: PostPageProps) {
+async function PostContent({ params }: PostPageProps) {
   const { slug } = await params;
   const post = await getPostBySlug(slug);
 
@@ -71,5 +72,13 @@ export default async function PostPage({ params }: PostPageProps) {
         </div>
       </section>
     </article>
+  );
+}
+
+export default function PostPage({ params }: PostPageProps) {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-white text-black px-6 py-12 text-xs font-sans uppercase tracking-widest text-neutral-400">Loading entry...</div>}>
+      <PostContent params={params} />
+    </Suspense>
   );
 }
